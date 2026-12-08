@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Role Cards — UC7 Aula 1</title>
+<style>
+  :root {
+    --azul: #1d4ed8;
+    --azul-claro: #dbeafe;
+    --laranja: #ea580c;
+    --laranja-claro: #ffedd5;
+    --verde: #16a34a;
+    --vermelho: #dc2626;
+    --roxo: #7c3aed;
+    --texto: #1e293b;
+    --fundo: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 12px;
+    width: 100%;
+    max-width: 900px;
+  }
+  header h1 { font-size: 1.7rem; color: var(--azul); }
+  header h1 span { color: var(--laranja); }
+  header p { font-size: 0.95rem; color: #475569; margin-top: 4px; }
+  .controles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 12px 0;
+    width: 100%;
+    max-width: 900px;
+  }
+  .controles button {
+    font: inherit;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--azul);
+    background: white;
+    color: var(--azul);
+    cursor: pointer;
+  }
+  .controles button.ativo { background: var(--azul); color: white; }
+  .controles button.secundario { border-color: #94a3b8; color: #475569; }
+  #grade {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) { #grade { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 480px) {
+    #grade { grid-template-columns: repeat(2, 1fr); }
+    .carta-frente { font-size: 0.82rem; }
+    header h1 { font-size: 1.3rem; }
+    header p { font-size: 0.82rem; }
+    .controles button { padding: 7px 12px; font-size: 0.85rem; }
+    #regras { font-size: 0.82rem; }
+  }
+  @media (max-width: 360px) {
+    .carta-frente { font-size: 0.75rem; }
+    .resposta strong { font-size: 0.85rem; }
+  }
+  .carta {
+    perspective: 900px;
+    aspect-ratio: 3 / 4;
+    cursor: pointer;
+  }
+  .carta-interna {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+  }
+  .carta.virada .carta-interna { transform: rotateY(180deg); }
+  .carta-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    overflow-y: auto;
+  }
+  .carta-verso {
+    background: linear-gradient(135deg, var(--azul) 0%, #3b82f6 60%, #60a5fa 100%);
+    color: white;
+    font-size: 2.4rem;
+    font-weight: 800;
+  }
+  .carta-verso small { font-size: 0.7rem; font-weight: 400; opacity: 0.85; margin-top: 6px; }
+  .carta-frente {
+    background: white;
+    transform: rotateY(180deg);
+    justify-content: flex-start;
+    gap: 8px;
+    font-size: 0.86rem;
+  }
+  .carta-frente.usada { opacity: 0.55; }
+  .nivel {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .nivel.facil { background: var(--laranja-claro); color: var(--laranja); }
+  .nivel.desafio { background: var(--azul-claro); color: var(--azul); }
+  .descricao { line-height: 1.35; }
+  .acoes { display: flex; flex-direction: column; gap: 6px; margin-top: auto; width: 100%; }
+  .acoes button {
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 8px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-revelar { background: var(--roxo); color: white; }
+  .btn-fechar { background: #e2e8f0; color: var(--texto); }
+  .resposta {
+    display: none;
+    background: var(--verde);
+    color: white;
+    border-radius: 10px;
+    padding: 8px;
+    width: 100%;
+  }
+  .resposta.visivel { display: block; }
+  .resposta strong { font-size: 1rem; display: block; }
+  .resposta small { font-size: 0.72rem; font-style: italic; opacity: 0.9; display: block; margin-top: 3px; }
+  #regras {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    max-width: 900px;
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  #regras h2 { font-size: 1rem; color: var(--azul); margin-bottom: 6px; }
+  #regras li { margin-left: 18px; margin-bottom: 3px; }
+  #regras .atencao { color: var(--vermelho); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Job Role Cards <span>/ Cartas dos Cargos</span></h1>
+  <p>Descreva o cargo em voz alta. Quem acertar o nome em inglês pontua! / Describe the role. The answer is in English!</p>
+</header>
+
+<div class="controles">
+  <button id="f-facil" class="ativo" onclick="filtrar('facil')">Fácil</button>
+  <button id="f-desafio" onclick="filtrar('desafio')">Desafio</button>
+  <button id="f-todas" onclick="filtrar('todas')">Misturado</button>
+  <button class="secundario" onclick="embaralhar()">🔄 Embaralhar</button>
+  <button class="secundario" onclick="reiniciar()">↩ Recomeçar</button>
+</div>
+
+<div id="grade"></div>
+
+<div id="regras">
+  <h2>Como jogar / How to play</h2>
+  <ol>
+    <li>O jogador da vez vira <strong>uma carta</strong> no <strong>seu próprio aparelho</strong> e lê a descrição em voz alta para a turma.</li>
+    <li>Um colega responde com o <strong>nome do cargo em inglês</strong>, pronunciado corretamente.</li>
+    <li>Acertou → 1 ponto. Errou → "corrida": quem levantar a mão primeiro e falar corretamente pontua.</li>
+    <li>Ninguém acertou → ninguém pontua e quem levantou a mão primeiro <strong>perde 1 ponto</strong>.</li>
+    <li>Depois, toque em <strong>"Revelar resposta"</strong> para conferir o cargo e a pronúncia.</li>
+  </ol>
+  <p class="atencao">Pares fixos por rodada (definidos antes) — todos devem falar. Pronúncia sentado, correção do professor depois da tentativa.</p>
+</div>
+
+<script>
+const CARGOS = [
+  { role: "Software Developer", pron: "SÓF-tuér di-VÉ-lo-per", nivel: "facil",
+    desc: "Essa pessoa cria programas e aplicativos." },
+  { role: "Software Developer", pron: "SÓF-tuér di-VÉ-lo-per", nivel: "desafio",
+    desc: "Passa o dia escrevendo código e corrigindo bugs antes do release." },
+  { role: "Cloud Engineer", pron: "CLÁUD en-ji-NÍR", nivel: "facil",
+    desc: "Essa pessoa trabalha com servidores na nuvem." },
+  { role: "Cloud Engineer", pron: "CLÁUD en-ji-NÍR", nivel: "desafio",
+    desc: "Configura infraestrutura na AWS ou Azure e garante que tudo escale sem cair." },
+  { role: "Help Desk Technician", pron: "RÉLP désk tek-NÍ-shan", nivel: "facil",
+    desc: "Essa pessoa ajuda usuários com problemas no computador." },
+  { role: "Help Desk Technician", pron: "RÉLP désk tek-NÍ-shan", nivel: "desafio",
+    desc: "Atende tickets de usuários que perderam o acesso ou estão com erro no sistema." },
+  { role: "Cybersecurity Analyst", pron: "SÁI-ber-se-CUR-i-ti É-na-list", nivel: "facil",
+    desc: "Essa pessoa protege sistemas e dados de ataques." },
+  { role: "Cybersecurity Analyst", pron: "SÁI-ber-se-CUR-i-ti É-na-list", nivel: "desafio",
+    desc: "Monitora ameaças, gerencia tokens e permissões e configura firewalls." },
+  { role: "IT Project Manager", pron: "ÁI-ti PRÓ-jekt MÁ-na-jer", nivel: "facil",
+    desc: "Essa pessoa lidera projetos de tecnologia." },
+  { role: "IT Project Manager", pron: "ÁI-ti PRÓ-jekt MÁ-na-jer", nivel: "desafio",
+    desc: "Controla prazos, escopo e a equipe, geralmente com metodologias ágeis." },
+  { role: "System Administrator", pron: "SÍS-tam ad-MÍ-ni-streí-tor", nivel: "facil",
+    desc: "Essa pessoa mantém servidores e sistemas funcionando." },
+  { role: "System Administrator", pron: "SÍS-tam ad-MÍ-ni-streí-tor", nivel: "desafio",
+    desc: "Faz backup, atualiza sistemas operacionais e administra contas de usuários." },
+  { role: "Network Administrator", pron: "NÉT-uérk ad-MÍ-ni-streí-tor", nivel: "facil",
+    desc: "Essa pessoa cuida das redes e da internet da empresa." },
+  { role: "Network Administrator", pron: "NÉT-uérk ad-MÍ-ni-streí-tor", nivel: "desafio",
+    desc: "Configura roteadores e switches e resolve problemas de conexão." },
+  { role: "Data Scientist", pron: "DÊI-ta SÁI-en-tist", nivel: "facil",
+    desc: "Essa pessoa analisa dados e cria modelos." },
+  { role: "Data Scientist", pron: "DÊI-ta SÁI-en-tist", nivel: "desafio",
+    desc: "Usa Python e estatística para prever tendências a partir de grandes volumes de dados." },
+  { role: "DevOps Engineer", pron: "DÉV-ops en-ji-NÍR", nivel: "facil",
+    desc: "Essa pessoa automatiza deploys e pipelines." },
+  { role: "DevOps Engineer", pron: "DÉV-ops en-ji-NÍR", nivel: "desafio",
+    desc: "Cuida do pipeline de CI/CD para o deploy acontecer sem interromper o sistema." },
+  { role: "Database Administrator", pron: "DÊI-ta-béis ad-MÍ-ni-streí-tor", nivel: "facil",
+    desc: "Essa pessoa gerencia bancos de dados." },
+  { role: "Database Administrator", pron: "DÊI-ta-béis ad-MÍ-ni-streí-tor", nivel: "desafio",
+    desc: "Cria queries SQL, otimiza índices e garante a integridade dos dados." },
+  { role: "QA Engineer", pron: "kiu-ÉI en-ji-NÍR", nivel: "facil",
+    desc: "Essa pessoa testa a qualidade do software." },
+  { role: "QA Engineer", pron: "kiu-ÉI en-ji-NÍR", nivel: "desafio",
+    desc: "Elabora casos de teste e encontra os bugs antes do cliente encontrar." },
+  { role: "UX Designer", pron: "iu-ÉIS di-ZÁI-ner", nivel: "facil",
+    desc: "Essa pessoa desenha a experiência do usuário." },
+  { role: "UX Designer", pron: "iu-ÉIS di-ZÁI-ner", nivel: "desafio",
+    desc: "Pesquisa o comportamento dos usuários e cria wireframes e protótipos." }
+];
+
+let filtroAtual = "facil";
+let usadas = new Set();
+
+function cartasVisiveis() {
+  return filtroAtual === "todas"
+    ? CARGOS.map((c, i) => ({ ...c, indice: i }))
+    : CARGOS.map((c, i) => ({ ...c, indice: i })).filter(c => c.nivel === filtroAtual);
+}
+
+function filtrar(nivel) {
+  filtroAtual = nivel;
+  ["facil", "desafio", "todas"].forEach(n => {
+    document.getElementById("f-" + n).classList.toggle("ativo", n === nivel);
+  });
+  usadas = new Set();
+  montarGrade();
+}
+
+function montarGrade() {
+  const grade = document.getElementById("grade");
+  grade.innerHTML = "";
+  const cartas = cartasVisiveis();
+  cartas.forEach(c => {
+    const div = document.createElement("div");
+    div.className = "carta";
+    div.dataset.indice = c.indice;
+    div.innerHTML = `
+      <div class="carta-interna">
+        <div class="carta-face carta-verso">?<small>Job Role</small></div>
+        <div class="carta-face carta-frente">
+          <span class="nivel ${c.nivel}">${c.nivel === "facil" ? "Fácil" : "Desafio"}</span>
+          <p class="descricao">${c.desc}</p>
+          <div class="acoes">
+            <button class="btn-revelar" onclick="revelar(event, this)">Revelar resposta</button>
+            <div class="resposta"><strong>${c.role}</strong><small>${c.pron}</small></div>
+          </div>
+        </div>
+      </div>`;
+    div.addEventListener("click", e => {
+      if (e.target.tagName === "BUTTON") return;
+      virar(div);
+    });
+    if (usadas.has(c.indice)) {
+      div.querySelector(".carta-frente").classList.add("usada");
+    }
+    grade.appendChild(div);
+  });
+}
+
+function virar(div) {
+  if (!div.classList.contains("virada")) {
+    div.classList.add("virada");
+    return;
+  }
+  // carta já virada clicada de novo: revela resposta (se ainda oculta) e depois oculta tudo e embaralha
+  const frente = div.querySelector(".carta-frente");
+  const resposta = frente.querySelector(".resposta");
+  const btnRevelar = frente.querySelector(".btn-revelar");
+  if (!resposta.classList.contains("visivel")) {
+    resposta.classList.add("visivel");
+    btnRevelar.style.display = "none";
+    usadas.add(Number(div.dataset.indice));
+    return;
+  }
+  ocultarEEmbaralhar();
+}
+
+function ocultarEEmbaralhar() {
+  const grade = document.getElementById("grade");
+  const cartas = Array.from(grade.children);
+  cartas.forEach(c => c.classList.remove("virada"));
+  setTimeout(() => {
+    cartas.sort(() => Math.random() - 0.5).forEach(c => grade.appendChild(c));
+    montarEstado();
+  }, 500);
+}
+
+function montarEstado() {
+  document.querySelectorAll(".carta").forEach(carta => {
+    carta.classList.remove("virada");
+    const frente = carta.querySelector(".carta-frente");
+    frente.classList.remove("usada");
+    const resposta = frente.querySelector(".resposta");
+    resposta.classList.remove("visivel");
+    frente.querySelector(".btn-revelar").style.display = "";
+  });
+}
+
+function revelar(e, botao) {
+  e.stopPropagation();
+  const frente = botao.closest(".carta-frente");
+  frente.querySelector(".resposta").classList.add("visivel");
+  botao.style.display = "none";
+  const carta = botao.closest(".carta");
+  usadas.add(Number(carta.dataset.indice));
+  carta.querySelector(".carta-frente").classList.add("usada");
+}
+
+function embaralhar() {
+  usadas = new Set();
+  const grade = document.getElementById("grade");
+  const cartas = Array.from(grade.children);
+  cartas.sort(() => Math.random() - 0.5).forEach(c => grade.appendChild(c));
+}
+
+function reiniciar() {
+  usadas = new Set();
+  montarGrade();
+}
+
+montarGrade();
+</script>
+</body>
+</html>
