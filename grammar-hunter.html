@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StackOverflow Grammar Hunter [Java Edition] — Inglês Instrumental</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #1c1d1f;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Estilização do corpo da pergunta estilo StackOverflow Dark */
+    .so-prose p {
+      margin-bottom: 1rem;
+      line-height: 1.72;
+      color: #e2e8f0;
+      font-size: 0.98rem;
+    }
+
+    .so-prose pre {
+      background-color: #141517;
+      border: 1px solid #32353b;
+      border-radius: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      margin: 0.9rem 0;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .so-prose code:not(pre code) {
+      background-color: #2d2f34;
+      color: #f8b886;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.35rem;
+      font-size: 0.86em;
+    }
+
+    .so-prose ul, .so-prose ol {
+      margin-left: 1.4rem;
+      margin-bottom: 1rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    .so-prose ul {
+      list-style-type: disc;
+    }
+
+    .so-prose ol {
+      list-style-type: decimal;
+    }
+
+    .so-prose blockquote {
+      border-left: 3px solid #f48024;
+      padding-left: 0.9rem;
+      color: #94a3b8;
+      margin: 0.8rem 0;
+      font-style: italic;
+    }
+
+    @keyframes toastSlide {
+      0% { opacity: 0; transform: translateY(-10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes targetPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+    }
+
+    .animate-toast {
+      animation: toastSlide 0.22s ease-out forwards;
+    }
+
+    .animate-target-change {
+      animation: targetPulse 0.35s ease-out;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1c1d1f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3c3f46;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #525660;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#f48024]/30 selection:text-orange-200">
+
+  <!-- ===================================================================== -->
+  <!-- TELA 1: INÍCIO (START SCREEN)                                         -->
+  <!-- ===================================================================== -->
+  <section id="start-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-4xl bg-[#252629] border border-[#3c3f46] rounded-2xl shadow-2xl overflow-hidden">
+      <!-- Barra superior estilo StackOverflow -->
+      <div class="h-2 w-full bg-gradient-to-r from-[#f48024] via-sky-400 to-emerald-400"></div>
+
+      <div class="p-6 sm:p-9">
+        <!-- Cabeçalho -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-[#f48024]/15 border border-[#f48024]/40 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7 text-[#f48024]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.986 21.865v-6.404h2.134V24H1.844v-8.539h2.13v6.404h15.012zM6.111 19.731H16.85v-2.137H6.111v2.137zm.259-4.852l10.48 2.189.451-2.07-10.478-2.187-.453 2.068zm1.359-5.056l9.705 4.53.903-1.95-9.706-4.53-.902 1.95zm2.715-4.785l8.217 6.855 1.359-1.62-8.216-6.853-1.36 1.618zM15.751 0l-1.746 1.294 6.405 8.604 1.746-1.294L15.749 0z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#2e3b47] text-[#8cc4f3] mb-1">
+                Inglês Instrumental • Desafio Dinâmico de Leitura
+              </span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                StackOverflow <span class="text-[#f48024]">Grammar Hunter</span>
+                <span class="text-sm sm:text-base font-mono font-semibold text-slate-400 block sm:inline sm:ml-2">[Multi-Structure Edition]</span>
+              </h1>
+            </div>
+          </div>
+
+          <!-- Botão de Recorde Persistente -->
+          <button
+            id="btn-open-record"
+            type="button"
+            title="Clique para ver as frases encontradas na sessão recorde"
+            class="group bg-[#1c1d1f] hover:bg-[#2d2f34] border border-amber-500/40 hover:border-amber-400 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 transition cursor-pointer shadow-md"
+          >
+            <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+            </div>
+            <div class="text-left">
+              <div id="start-record-label" class="text-xs sm:text-sm font-bold text-amber-300 group-hover:text-amber-200">
+                Recorde: 0 frases
+              </div>
+              <div class="text-[11px] text-slate-400 group-hover:text-slate-300">
+                Ver histórico / redefinir
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+          A cada rodada, o cabeçalho indicará <strong>qual estrutura gramatical específica</strong> você deve caçar dentro de perguntas reais do StackOverflow!
+        </p>
+
+        <!-- As 5 Estruturas-Alvo Possíveis -->
+        <div class="bg-[#1c1d1f] border border-[#3c3f46] rounded-xl p-4 sm:p-5 mb-6 space-y-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">
+            As 5 Estruturas que Podem Ser Sorteadas a Cada Rodada
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="bg-[#252629] border border-emerald-500/35 rounded-xl p-3">
+              <div class="font-bold text-emerald-400 mb-1">1. Simple Past</div>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Ações concluídas no passado. Ex.: <em>"We upgraded Spring Boot"</em>, <em>"It crashed"</em>.
+              </p>
+            </div>
+
+            <div class="bg-[#252629] border border-purple-500/35 rounded-xl p-3">
+              <div class="font-bold text-purple-400 mb-1">2. Present Continuous</div>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Ações ocorrendo agora / em curso. Ex.: <em>"I am using Android Studio"</em>, <em>"The API is returning..."</em>.
+              </p>
+            </div>
+
+            <div class="bg-[#252629] border border-sky-500/35 rounded-xl p-3">
+              <div class="font-bold text-sky-400 mb-1">3. Present Perfect</div>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Ações já feitas até agora. Ex.: <em>"I have already tried..."</em>, <em>"We have switched..."</em>.
+              </p>
+            </div>
+
+            <div class="bg-[#252629] border border-amber-500/35 rounded-xl p-3">
+              <div class="font-bold text-amber-400 mb-1">4. Past Continuous</div>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Ações em andamento no passado. Ex.: <em>"Threads were sending..."</em>, <em>"It was running..."</em>.
+              </p>
+            </div>
+
+            <div class="bg-[#252629] border border-rose-500/35 rounded-xl p-3 sm:col-span-2 lg:col-span-2">
+              <div class="font-bold text-rose-400 mb-1">5. Negação (Negative Form)</div>
+              <p class="text-slate-400 text-xs leading-relaxed">
+                Qualquer frase com estrutura negativa explícita. Ex.: <em>"doesn't allow"</em>, <em>"did not work"</em>, <em>"haven't configured"</em>, <em>"cannot connect"</em>, <em>"never exceeded"</em>.
+              </p>
+            </div>
+          </div>
+
+          <ul class="text-xs sm:text-sm text-slate-300 space-y-2 pt-2 border-t border-[#32353b]">
+            <li class="flex items-start gap-2">
+              <span class="text-[#f48024] font-bold">•</span>
+              <span>Observe o badge <strong>ALVO DA RODADA</strong> no cabeçalho superior antes de copiar o trecho.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#f48024] font-bold">•</span>
+              <span>Se não encontrar a estrutura pedida na página atual, clique em <strong>Pular Página</strong> (um novo post e um novo alvo serão sorteados).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-400 font-bold">•</span>
+              <span><strong>Atenção:</strong> Se você enviar uma frase com outro tempo verbal diferente do alvo pedido na rodada, é <strong>Game Over</strong>!</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Botão Principal -->
+        <button id="btn-start-game" type="button" class="w-full py-4 px-6 rounded-xl bg-[#f48024] hover:bg-[#da680f] active:scale-[0.99] text-white font-bold text-base sm:text-lg shadow-lg shadow-orange-950/40 transition flex items-center justify-center gap-3 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Iniciar Caçada Gramatical
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE RECORDE (REGISTRO DA SESSÃO RECORDE + REDEFINIR RECORDE)    -->
+  <!-- ===================================================================== -->
+  <div id="record-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-[#252629] border border-[#3c3f46] rounded-2xl shadow-2xl overflow-hidden animate-toast">
+      <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 via-[#f48024] to-emerald-400"></div>
+
+      <div class="p-5 sm:p-7">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Melhor Sessão Salva no Navegador</span>
+              <h3 class="text-xl font-extrabold text-white">Registro do Recorde</h3>
+            </div>
+          </div>
+
+          <button id="btn-close-record" type="button" class="p-2 rounded-lg bg-[#1c1d1f] hover:bg-[#32353b] border border-[#3c3f46] text-slate-400 hover:text-white transition cursor-pointer" title="Fechar">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-5">
+          <div class="bg-[#1c1d1f] border border-[#3c3f46] rounded-xl p-3.5 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">Frases no Recorde</div>
+            <div id="modal-record-score" class="font-mono text-2xl font-extrabold text-amber-400">0</div>
+          </div>
+          <div class="bg-[#1c1d1f] border border-[#3c3f46] rounded-xl p-3.5 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">Tempo da Sessão</div>
+            <div id="modal-record-time" class="font-mono text-2xl font-extrabold text-white">--:--</div>
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2.5 flex items-center justify-between">
+            <span>Frases Encontradas Nessa Sessão</span>
+            <span id="modal-record-date" class="text-[11px] font-mono text-slate-400"></span>
+          </div>
+          <div id="modal-record-list" class="max-h-60 overflow-y-auto space-y-2 pr-1">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+
+        <div id="reset-confirm-box" class="hidden mb-4 bg-rose-950/40 border border-rose-500/40 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="text-xs text-rose-200 font-medium">
+            Tem certeza que deseja zerar o recorde e apagar as frases registradas?
+          </span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-confirm-reset" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer">
+              Sim, zerar
+            </button>
+            <button id="btn-cancel-reset" type="button" class="px-3 py-1.5 rounded-lg bg-[#1c1d1f] hover:bg-[#2d2f34] border border-[#3c3f46] text-slate-300 font-semibold text-xs cursor-pointer">
+              Cancelar
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-3 border-t border-[#3c3f46]">
+          <button id="btn-reset-record" type="button" class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/40 text-rose-300 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+            </svg>
+            Redefinir recorde
+          </button>
+
+          <button id="btn-close-record-footer" type="button" class="px-5 py-2.5 rounded-xl bg-[#2d2f34] hover:bg-[#383b42] border border-[#4a4e57] text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TELA 2: JOGO ATIVO (HUD SUPERIOR COM INDICADOR DE ESTRUTURA + POST)   -->
+  <!-- ===================================================================== -->
+  <section id="game-screen" class="hidden flex-1 flex flex-col">
+    <!-- HUD Superior -->
+    <header class="sticky top-0 z-30 bg-[#141517]/95 backdrop-blur border-b border-[#32353b]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+        <!-- Linha 1 do Cabeçalho: Brand/API + Tempo/Frases + Pular -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[#f48024]/15 border border-[#f48024]/40 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-[#f48024]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.986 21.865v-6.404h2.134V24H1.844v-8.539h2.13v6.404h15.012zM6.111 19.731H16.85v-2.137H6.111v2.137zm.259-4.852l10.48 2.189.451-2.07-10.478-2.187-.453 2.068zm1.359-5.056l9.705 4.53.903-1.95-9.706-4.53-.902 1.95zm2.715-4.785l8.217 6.855 1.359-1.62-8.216-6.853-1.36 1.618zM15.751 0l-1.746 1.294 6.405 8.604 1.746-1.294L15.749 0z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-white">Grammar Hunter</div>
+              <div id="hud-source" class="inline-flex items-center gap-1.5 mt-0.5 px-2 py-0.5 rounded-full text-[11px] font-mono bg-[#252629] border border-[#3c3f46] text-slate-300">
+                <span id="hud-source-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span id="hud-source-text">Conectando à API...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <div class="bg-[#252629] border border-[#3c3f46] rounded-xl px-3 py-1.5 flex items-center gap-2">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Tempo</span>
+              <span id="hud-timer" class="font-mono text-sm sm:text-base font-extrabold text-white">00:00</span>
+            </div>
+
+            <div class="bg-[#252629] border border-emerald-500/40 rounded-xl px-3 py-1.5 flex items-center gap-2">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Frases</span>
+              <span id="hud-score" class="font-mono text-sm sm:text-base font-extrabold text-emerald-400">0</span>
+            </div>
+
+            <button id="btn-skip-page" type="button" class="px-3.5 py-2 rounded-xl bg-[#252629] hover:bg-[#32353b] border border-[#3c3f46] text-xs sm:text-sm font-semibold text-slate-300 transition flex items-center gap-1.5 cursor-pointer" title="Sortear nova página e nova estrutura-alvo">
+              <span>Pular Página</span>
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Linha 2 do Cabeçalho: INDICADOR DESTACADO DO ALVO DA RODADA -->
+        <div id="hud-target-banner" class="rounded-xl px-4 py-2.5 border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 bg-emerald-950/65 border-emerald-500/50 transition-colors">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-black/40 text-slate-200 border border-white/10">
+              🎯 Alvo da Rodada
+            </span>
+            <span id="hud-target-name" class="text-sm sm:text-base font-extrabold text-emerald-300 tracking-tight">
+              Simple Past
+            </span>
+          </div>
+          <span id="hud-target-hint" class="text-xs text-slate-300 font-medium">
+            Busque ação concluída no passado (ex.: updated, crashed, did not work)
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Área Central do Post -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4">
+      <!-- Toast de Feedback Positivo -->
+      <div id="success-toast" class="hidden bg-emerald-950/85 border border-emerald-500/50 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm animate-toast">
+        <div class="flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+          <span class="text-emerald-100 font-medium">
+            Correto! Trecho identificado: <strong id="toast-match" class="font-mono text-white"></strong>
+          </span>
+        </div>
+        <span id="toast-tense" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+          Simple Past
+        </span>
+      </div>
+
+      <!-- Card da Pergunta do StackOverflow -->
+      <article class="bg-[#252629] border border-[#3c3f46] rounded-2xl p-5 sm:p-7 shadow-xl">
+        <!-- Skeleton de Carregamento -->
+        <div id="question-loading" class="space-y-4 animate-pulse">
+          <div class="h-6 bg-[#32353b] rounded-lg w-3/4"></div>
+          <div class="flex gap-3">
+            <div class="h-4 bg-[#32353b] rounded w-24"></div>
+            <div class="h-4 bg-[#32353b] rounded w-24"></div>
+          </div>
+          <div class="space-y-2.5 pt-3 border-t border-[#32353b]">
+            <div class="h-4 bg-[#32353b] rounded w-full"></div>
+            <div class="h-4 bg-[#32353b] rounded w-11/12"></div>
+            <div class="h-4 bg-[#32353b] rounded w-4/5"></div>
+          </div>
+        </div>
+
+        <!-- Conteúdo Real da Pergunta -->
+        <div id="question-content" class="hidden">
+          <h2 id="q-title" class="text-lg sm:text-2xl font-bold text-white leading-snug mb-3">
+            Título da Pergunta
+          </h2>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400 pb-4 mb-5 border-b border-[#32353b]">
+            <span>Asked <strong id="q-asked" class="text-slate-200">today</strong></span>
+            <span>Viewed <strong id="q-views" class="text-slate-200">1.2k times</strong></span>
+            <span>Votes <strong id="q-score" class="text-slate-200">14</strong></span>
+          </div>
+
+          <!-- Texto Selecionável do Post -->
+          <div id="q-body" class="so-prose mb-6"></div>
+
+          <!-- Tags e Autor -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#32353b]">
+            <div id="q-tags" class="flex flex-wrap gap-1.5"></div>
+            <div class="bg-[#2e3b47]/60 border border-[#3d4f60] rounded-xl px-3 py-1.5 text-xs text-slate-300">
+              asked by <strong id="q-author" class="text-[#8cc4f3]">java_dev</strong>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Rodapé Fixo de Submissão -->
+    <footer class="sticky bottom-0 z-30 bg-[#141517]/95 backdrop-blur border-t border-[#32353b]">
+      <form id="verify-form" class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative flex-1 flex items-center">
+          <input
+            id="phrase-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Cole ou digite aqui a frase que corresponde ao ALVO DA RODADA..."
+            class="w-full bg-[#252629] border border-[#3c3f46] focus:border-[#f48024] rounded-xl pl-4 pr-24 py-3 text-sm text-white placeholder-slate-500 outline-none transition"
+          />
+          <button
+            id="btn-grab-selection"
+            type="button"
+            title="Capturar texto selecionado na página"
+            class="absolute right-2 px-2.5 py-1.5 rounded-lg bg-[#32353b] hover:bg-[#3f434a] text-[11px] font-bold text-slate-200 transition cursor-pointer"
+          >
+            Colar seleção
+          </button>
+        </div>
+
+        <button type="submit" class="px-6 py-3 rounded-xl bg-[#f48024] hover:bg-[#da680f] active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-orange-950/30 transition shrink-0 cursor-pointer">
+          Verificar Frase
+        </button>
+      </form>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TELA 3: GAME OVER                                                     -->
+  <!-- ===================================================================== -->
+  <section id="gameover-screen" class="hidden flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-2xl bg-[#252629] border border-[#3c3f46] rounded-2xl shadow-2xl overflow-hidden">
+      <div class="h-1.5 w-full bg-gradient-to-r from-rose-500 via-[#f48024] to-amber-400"></div>
+
+      <div class="p-6 sm:p-8">
+        <!-- Cabeçalho Game Over -->
+        <div class="flex items-center gap-3.5 mb-6">
+          <div class="w-12 h-12 rounded-xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Fim de Jogo</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Game Over!</h2>
+          </div>
+        </div>
+
+        <!-- Estatísticas da Partida -->
+        <div class="grid grid-cols-2 gap-3.5 mb-6">
+          <div class="bg-[#1c1d1f] border border-[#3c3f46] rounded-xl p-4 text-center">
+            <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Tempo Total</div>
+            <div id="final-time" class="font-mono text-2xl sm:text-3xl font-extrabold text-white">00:00</div>
+          </div>
+          <div class="bg-[#1c1d1f] border border-[#3c3f46] rounded-xl p-4 text-center">
+            <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Frases Encontradas</div>
+            <div id="final-score" class="font-mono text-2xl sm:text-3xl font-extrabold text-emerald-400">0</div>
+          </div>
+        </div>
+
+        <!-- Motivo da Eliminação -->
+        <div class="bg-rose-950/35 border border-rose-500/40 rounded-xl p-4 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Motivo da Eliminação</span>
+            <span id="gameover-expected-target" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-500/40">
+              Alvo pedido: Simple Past
+            </span>
+          </div>
+          <p id="gameover-reason" class="text-sm text-rose-100 leading-relaxed mb-3">
+            Explicação do erro.
+          </p>
+          <div class="bg-[#141517] border border-[#32353b] rounded-lg p-3">
+            <div class="text-[11px] font-mono text-slate-400 mb-1">Trecho submetido:</div>
+            <div id="gameover-submitted" class="font-mono text-xs sm:text-sm text-amber-300 break-words"></div>
+          </div>
+        </div>
+
+        <!-- Histórico de Frases Acertadas na Partida -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Frases Acertadas na Partida</span>
+            <span id="history-count-badge" class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-[#1c1d1f] border border-[#3c3f46] text-slate-300">
+              0 frases
+            </span>
+          </div>
+          <div id="found-history-list" class="max-h-56 overflow-y-auto space-y-2.5 pr-1">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+
+        <!-- Botões de Ação do Game Over -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="btn-back-home" type="button" class="w-full py-4 px-5 rounded-xl bg-[#2d2f34] hover:bg-[#383b42] active:scale-[0.99] border border-[#4a4e57] text-slate-200 font-bold text-base sm:text-lg transition flex items-center justify-center gap-2.5 cursor-pointer">
+            <svg class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            Voltar ao Início
+          </button>
+
+          <button id="btn-play-again" type="button" class="w-full py-4 px-5 rounded-xl bg-[#f48024] hover:bg-[#da680f] active:scale-[0.99] text-white font-bold text-base sm:text-lg shadow-lg shadow-orange-950/40 transition flex items-center justify-center gap-2.5 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            Jogar Novamente
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT DO JOGO                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+       * 1. CONFIGURAÇÕES, DEFINIÇÃO DOS 5 ALVOS E ESTADO GLOBAL
+       * ------------------------------------------------------------------- */
+      const STACK_API_KEY = "rl_tz6vc8p4sTZ3wdGw3YXe4kyZb";
+      const STACK_API_PAGESIZE = 60;
+      const CACHE_STORAGE_KEY = "so_grammar_hunter_java_cache_v1";
+      const SEEN_STORAGE_KEY = "so_grammar_hunter_java_seen_v1";
+      const RECORD_STORAGE_KEY = "so_grammar_hunter_java_record_v1";
+      const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+
+      const TARGET_STRUCTURES = {
+        SIMPLE_PAST: {
+          key: "SIMPLE_PAST",
+          label: "Simple Past",
+          hint: "Ação concluída no passado (ex.: upgraded, crashed, threw, did not work)",
+          bannerClasses: "bg-emerald-950/65 border-emerald-500/50",
+          titleClass: "text-emerald-300",
+          badgeClasses: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+        },
+        PRESENT_CONTINUOUS: {
+          key: "PRESENT_CONTINUOUS",
+          label: "Present Continuous",
+          hint: "Ação em andamento no presente (am / is / are + verbo com -ing)",
+          bannerClasses: "bg-purple-950/65 border-purple-500/50",
+          titleClass: "text-purple-300",
+          badgeClasses: "bg-purple-500/15 text-purple-300 border-purple-500/30"
+        },
+        PRESENT_PERFECT: {
+          key: "PRESENT_PERFECT",
+          label: "Present Perfect",
+          hint: "Ação já realizada até agora (have / has + particípio passado)",
+          bannerClasses: "bg-sky-950/65 border-sky-500/50",
+          titleClass: "text-sky-300",
+          badgeClasses: "bg-sky-500/15 text-sky-300 border-sky-500/30"
+        },
+        PAST_CONTINUOUS: {
+          key: "PAST_CONTINUOUS",
+          label: "Past Continuous",
+          hint: "Ação em andamento no passado (was / were + verbo com -ing)",
+          bannerClasses: "bg-amber-950/65 border-amber-500/50",
+          titleClass: "text-amber-300",
+          badgeClasses: "bg-amber-500/15 text-amber-300 border-amber-500/30"
+        },
+        NEGATION: {
+          key: "NEGATION",
+          label: "Negação (Negative Form)",
+          hint: "Frase com estrutura negativa (don't, doesn't, didn't, not, cannot, never, etc.)",
+          bannerClasses: "bg-rose-950/65 border-rose-500/50",
+          titleClass: "text-rose-300",
+          badgeClasses: "bg-rose-500/15 text-rose-300 border-rose-500/30"
+        }
+      };
+
+      const TARGET_KEYS = Object.keys(TARGET_STRUCTURES);
+
+      const gameState = {
+        isPlaying: false,
+        score: 0,
+        secondsElapsed: 0,
+        timerInterval: null,
+        questionPool: [],
+        currentQuestion: null,
+        currentPlainText: "",
+        currentTargetKey: "SIMPLE_PAST",
+        lastTargetKey: null,
+        foundHistory: []
+      };
+
+      /* -------------------------------------------------------------------
+       * 2. BANCO DE RESERVA (FALLBACK OFFLINE COM AS 5 ESTRUTURAS)
+       * ------------------------------------------------------------------- */
+      const FALLBACK_QUESTIONS = [
+        {
+          question_id: 91001,
+          title: "Spring Boot JPA throws LazyInitializationException after upgrading Hibernate",
+          score: 48,
+          view_count: 14200,
+          creation_date: 1731500000,
+          tags: ["java", "spring-boot", "hibernate", "jpa"],
+          owner: { display_name: "lucas_spring" },
+          body: `
+            <p>Yesterday afternoon, we upgraded our Spring Boot microservice from version 3.1 to 3.4 in the staging environment.</p>
+            <p>While the background scheduler was generating monthly customer invoices, Hibernate threw a <code>LazyInitializationException</code> inside the PDF exporter service.</p>
+            <p>I have already tried adding <code>@Transactional(readOnly = true)</code> to the service method, and now I am testing custom <code>JOIN FETCH</code> queries.</p>
+            <p>However, the proxy session still does not stay open during asynchronous serialization.</p>
+          `
+        },
+        {
+          question_id: 91002,
+          title: "Java HttpClient hangs indefinitely when external REST API drops TLS handshake",
+          score: 34,
+          view_count: 8910,
+          creation_date: 1731800000,
+          tags: ["java", "java-21", "httpclient", "networking"],
+          owner: { display_name: "marina_backend" },
+          body: `
+            <p>Our payment integration service is currently using <code>java.net.http.HttpClient</code> to communicate with a third-party banking gateway.</p>
+            <p>Last night at 02:30 AM, the gateway had a network outage while our worker threads were sending batch settlement requests.</p>
+            <p>We noticed that three virtual threads remained blocked because we haven't configured a socket read timeout on the request builder.</p>
+            <p>Does <code>HttpRequest.Builder.timeout()</code> cover read stalls after connection establishment?</p>
+          `
+        },
+        {
+          question_id: 91003,
+          title: "Porting HTML5 game to Android WebView: touch events lag on older devices",
+          score: 27,
+          view_count: 5400,
+          creation_date: 1732100000,
+          tags: ["java", "android", "webview", "performance"],
+          owner: { display_name: "rafael_mobile" },
+          body: `
+            <p>I've recently been working on porting an HTML5 video game I built for Android devices as an app. I am using Android Studio to assist with development.</p>
+            <p>When I tested the APK on a physical Moto G device yesterday, frame rates dropped whenever the player was dragging two fingers across the screen.</p>
+            <p>My organisation doesn't allow external analytics SDKs, so I am profiling WebView rendering locally.</p>
+          `
+        },
+        {
+          question_id: 91004,
+          title: "Maven build fails with PKIX path building failed behind corporate TLS proxy",
+          score: 85,
+          view_count: 31200,
+          creation_date: 1730200000,
+          tags: ["java", "maven", "ssl", "certificates"],
+          owner: { display_name: "carla_devops" },
+          body: `
+            <p>Our security team installed a new TLS inspection certificate on the corporate firewall on Monday morning.</p>
+            <p>Right now, our CI pipeline is failing every time Maven tries to download dependencies from Maven Central.</p>
+            <p>I have imported the root CA certificate into the Windows truststore, yet JDK 21 still cannot validate the SSL handshake.</p>
+            <p>While the build agent was resolving plugins earlier today, it logged a fatal <code>SunCertPathBuilderException</code>.</p>
+          `
+        },
+        {
+          question_id: 91005,
+          title: "PostgreSQL PreparedStatement batch insert runs slower after enabling reWriteBatchedInserts",
+          score: 41,
+          view_count: 9800,
+          creation_date: 1731100000,
+          tags: ["java", "jdbc", "postgresql", "performance"],
+          owner: { display_name: "thiago_dba" },
+          body: `
+            <p>We are ingesting roughly 50,000 telemetry records every minute into PostgreSQL 16 using plain JDBC <code>PreparedStatement</code> batches.</p>
+            <p>Last week, a colleague added <code>reWriteBatchedInserts=true</code> to our JDBC connection string hoping to improve throughput.</p>
+            <p>While the ingestion worker was processing the morning peak load, CPU usage on the Java container spiked to 95%.</p>
+            <p>We have already reverted the connection URL change, and latency is not spiking anymore.</p>
+          `
+        },
+        {
+          question_id: 91006,
+          title: "Kafka consumer commits offset before finishing database transaction in Spring Kafka",
+          score: 63,
+          view_count: 15800,
+          creation_date: 1731900000,
+          tags: ["java", "spring-kafka", "apache-kafka", "transactions"],
+          owner: { display_name: "bruno_arch" },
+          body: `
+            <p>During a chaos testing exercise yesterday, we killed our order-processor pod right while it was writing an incoming Kafka event to MySQL.</p>
+            <p>When Kubernetes restarted the container, the consumer didn't reprocess that message because auto-commit had already acknowledged the offset.</p>
+            <p>We have switched <code>enable-auto-commit</code> to <code>false</code> in <code>application.yml</code>, and now we are testing manual acknowledgment mode.</p>
+          `
+        },
+        {
+          question_id: 91007,
+          title: "Docker Java container gets killed with exit code 137 despite -Xmx512m flag",
+          score: 97,
+          view_count: 27400,
+          creation_date: 1732400000,
+          tags: ["java", "docker", "jvm", "out-of-memory"],
+          owner: { display_name: "amanda_cloud" },
+          body: `
+            <p>Our Kubernetes cluster terminated our Spring Boot API container with <code>OOMKilled (Exit Code 137)</code> three times this morning.</p>
+            <p>We have already checked the heap dump, and heap usage never exceeded 410 MiB while the application was handling live traffic.</p>
+            <p>Currently, our DevOps squad is monitoring native Metaspace and direct NIO buffer allocations in Grafana, because the container limit isn't high enough.</p>
+          `
+        },
+        {
+          question_id: 91008,
+          title: "Jackson LocalDateTime deserialization fails on ISO strings with offset in Spring WebFlux",
+          score: 54,
+          view_count: 19300,
+          creation_date: 1732600000,
+          tags: ["java", "jackson", "spring-webflux", "java-time"],
+          owner: { display_name: "sofia_dev" },
+          body: `
+            <p>Yesterday, an external partner updated their webhook payload format and started sending timestamps with explicit timezone offsets.</p>
+            <p>While our reactive endpoint was parsing incoming JSON events, Jackson threw a <code>DateTimeParseException</code>.</p>
+            <p>We have registered <code>JavaTimeModule</code> on our custom <code>ObjectMapper</code>, but our DTO field still isn't accepting <code>OffsetDateTime</code> values.</p>
+            <p>Right now, our integration team is updating the contract tests to cover both formats.</p>
+          `
+        }
+      ];
+
+      /* -------------------------------------------------------------------
+       * 3. REFERÊNCIAS AOS ELEMENTOS DO DOM
+       * ------------------------------------------------------------------- */
+      const startScreen = document.getElementById("start-screen");
+      const gameScreen = document.getElementById("game-screen");
+      const gameoverScreen = document.getElementById("gameover-screen");
+
+      const btnStartGame = document.getElementById("btn-start-game");
+      const btnSkipPage = document.getElementById("btn-skip-page");
+      const btnPlayAgain = document.getElementById("btn-play-again");
+      const btnBackHome = document.getElementById("btn-back-home");
+      const btnGrabSelection = document.getElementById("btn-grab-selection");
+      const verifyForm = document.getElementById("verify-form");
+      const phraseInput = document.getElementById("phrase-input");
+
+      const btnOpenRecord = document.getElementById("btn-open-record");
+      const startRecordLabel = document.getElementById("start-record-label");
+      const recordModal = document.getElementById("record-modal");
+      const btnCloseRecord = document.getElementById("btn-close-record");
+      const btnCloseRecordFooter = document.getElementById("btn-close-record-footer");
+      const modalRecordScore = document.getElementById("modal-record-score");
+      const modalRecordTime = document.getElementById("modal-record-time");
+      const modalRecordDate = document.getElementById("modal-record-date");
+      const modalRecordList = document.getElementById("modal-record-list");
+      const btnResetRecord = document.getElementById("btn-reset-record");
+      const resetConfirmBox = document.getElementById("reset-confirm-box");
+      const btnConfirmReset = document.getElementById("btn-confirm-reset");
+      const btnCancelReset = document.getElementById("btn-cancel-reset");
+
+      const hudTimer = document.getElementById("hud-timer");
+      const hudScore = document.getElementById("hud-score");
+      const hudSource = document.getElementById("hud-source");
+      const hudSourceDot = document.getElementById("hud-source-dot");
+      const hudSourceText = document.getElementById("hud-source-text");
+
+      const hudTargetBanner = document.getElementById("hud-target-banner");
+      const hudTargetName = document.getElementById("hud-target-name");
+      const hudTargetHint = document.getElementById("hud-target-hint");
+
+      const successToast = document.getElementById("success-toast");
+      const toastMatch = document.getElementById("toast-match");
+      const toastTense = document.getElementById("toast-tense");
+
+      const questionLoading = document.getElementById("question-loading");
+      const questionContent = document.getElementById("question-content");
+      const qTitle = document.getElementById("q-title");
+      const qAsked = document.getElementById("q-asked");
+      const qViews = document.getElementById("q-views");
+      const qScore = document.getElementById("q-score");
+      const qBody = document.getElementById("q-body");
+      const qTags = document.getElementById("q-tags");
+      const qAuthor = document.getElementById("q-author");
+
+      const finalTime = document.getElementById("final-time");
+      const finalScore = document.getElementById("final-score");
+      const gameoverExpectedTarget = document.getElementById("gameover-expected-target");
+      const gameoverReason = document.getElementById("gameover-reason");
+      const gameoverSubmitted = document.getElementById("gameover-submitted");
+      const historyCountBadge = document.getElementById("history-count-badge");
+      const foundHistoryList = document.getElementById("found-history-list");
+
+      /* -------------------------------------------------------------------
+       * 4. UTILITÁRIOS DE FORMATAÇÃO E ESCAPE
+       * ------------------------------------------------------------------- */
+      function formatTime(totalSeconds) {
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function normalizeText(str) {
+        return String(str)
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[\u201C\u201D]/g, '"')
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      /* -------------------------------------------------------------------
+       * 5. GESTÃO DE RECORDE PERSISTENTE NO NAVEGADOR (LOCALSTORAGE)
+       * ------------------------------------------------------------------- */
+      function getEmptyRecord() {
+        return {
+          score: 0,
+          secondsElapsed: 0,
+          dateStr: "",
+          phrases: []
+        };
+      }
+
+      function loadRecordFromStorage() {
+        try {
+          const raw = localStorage.getItem(RECORD_STORAGE_KEY);
+          if (!raw) return getEmptyRecord();
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed.score !== "number") return getEmptyRecord();
+          return {
+            score: parsed.score || 0,
+            secondsElapsed: parsed.secondsElapsed || 0,
+            dateStr: parsed.dateStr || "",
+            phrases: Array.isArray(parsed.phrases) ? parsed.phrases : []
+          };
+        } catch (e) {
+          return getEmptyRecord();
+        }
+      }
+
+      function saveRecordToStorage(recordObj) {
+        try {
+          localStorage.setItem(RECORD_STORAGE_KEY, JSON.stringify(recordObj));
+        } catch (e) {
+          // Ignora erros de storage privado
+        }
+      }
+
+      function updateStartRecordBadge() {
+        const rec = loadRecordFromStorage();
+        const label = rec.score === 1 ? "Recorde: 1 frase" : `Recorde: ${rec.score} frases`;
+        startRecordLabel.textContent = label;
+      }
+
+      function maybeUpdateHighScore(isFinalGameOver) {
+        if (gameState.score <= 0) return;
+        const currentRec = loadRecordFromStorage();
+
+        const isBetter = gameState.score > currentRec.score;
+        const isTieAtEnd = isFinalGameOver && gameState.score === currentRec.score && gameState.score > 0;
+
+        if (isBetter || isTieAtEnd) {
+          const now = new Date();
+          const formattedDate = now.toLocaleDateString("pt-BR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+          });
+
+          saveRecordToStorage({
+            score: gameState.score,
+            secondsElapsed: gameState.secondsElapsed,
+            dateStr: formattedDate,
+            phrases: gameState.foundHistory.map((item) => ({ ...item }))
+          });
+          updateStartRecordBadge();
+        }
+      }
+
+      function renderPhrasesHistoryIntoContainer(containerEl, itemsList, emptyMessage) {
+        containerEl.innerHTML = "";
+
+        if (!itemsList || itemsList.length === 0) {
+          containerEl.innerHTML = `
+            <div class="bg-[#1c1d1f] border border-[#3c3f46] rounded-xl p-4 text-center text-xs sm:text-sm text-slate-400">
+              ${escapeHtml(emptyMessage)}
+            </div>
+          `;
+          return;
+        }
+
+        itemsList.forEach((item, idx) => {
+          const structDef = Object.values(TARGET_STRUCTURES).find((s) => s.label === item.tense);
+          const badgeColors = structDef
+            ? structDef.badgeClasses
+            : "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+
+          const card = document.createElement("div");
+          card.className = "bg-[#1c1d1f] border border-[#3c3f46] rounded-xl p-3.5 text-xs sm:text-sm";
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="font-mono text-xs text-slate-400">#${idx + 1} • Trecho-chave: <strong class="text-white">"${escapeHtml(item.match)}"</strong></span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${badgeColors}">${escapeHtml(item.tense)}</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">"${escapeHtml(item.text)}"</p>
+          `;
+          containerEl.appendChild(card);
+        });
+      }
+
+      function openRecordModal() {
+        const rec = loadRecordFromStorage();
+        modalRecordScore.textContent = String(rec.score);
+        modalRecordTime.textContent = rec.score > 0 ? formatTime(rec.secondsElapsed) : "--:--";
+        modalRecordDate.textContent = rec.dateStr ? `Registrado em ${rec.dateStr}` : "";
+
+        resetConfirmBox.classList.add("hidden");
+        renderPhrasesHistoryIntoContainer(
+          modalRecordList,
+          rec.phrases,
+          "Nenhum recorde registrado ainda. Jogue uma partida e encontre frases para salvar seu histórico!"
+        );
+
+        recordModal.classList.remove("hidden");
+      }
+
+      function closeRecordModal() {
+        resetConfirmBox.classList.add("hidden");
+        recordModal.classList.add("hidden");
+      }
+
+      function resetRecordData() {
+        try {
+          localStorage.removeItem(RECORD_STORAGE_KEY);
+        } catch (e) {
+          // Ignora
+        }
+        updateStartRecordBadge();
+        openRecordModal();
+      }
+
+      function goBackToHome() {
+        gameState.isPlaying = false;
+        if (gameState.timerInterval) {
+          clearInterval(gameState.timerInterval);
+          gameState.timerInterval = null;
+        }
+        successToast.classList.add("hidden");
+        updateStartRecordBadge();
+
+        gameoverScreen.classList.add("hidden");
+        gameScreen.classList.add("hidden");
+        startScreen.classList.remove("hidden");
+      }
+
+      /* -------------------------------------------------------------------
+       * 6. BUSCA NA API DO STACK OVERFLOW + CACHE + FALLBACK
+       * ------------------------------------------------------------------- */
+      function updateApiStatusBadge(mode, batchCount) {
+        if (mode === "live") {
+          hudSource.className = "inline-flex items-center gap-1.5 mt-0.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-950/60 border border-emerald-500/40 text-emerald-300";
+          hudSourceDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+          hudSourceText.textContent = `API Ao Vivo • Cache (${batchCount} em lote)`;
+        } else if (mode === "cache") {
+          hudSource.className = "inline-flex items-center gap-1.5 mt-0.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-sky-950/60 border border-sky-500/40 text-sky-300";
+          hudSourceDot.className = "w-2 h-2 rounded-full bg-sky-400";
+          hudSourceText.textContent = `Cache Local • (${batchCount} em lote)`;
+        } else {
+          hudSource.className = "inline-flex items-center gap-1.5 mt-0.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-950/60 border border-amber-500/40 text-amber-300";
+          hudSourceDot.className = "w-2 h-2 rounded-full bg-amber-400";
+          hudSourceText.textContent = `Modo Offline • Banco Local (${batchCount})`;
+        }
+      }
+
+      function getSeenIds() {
+        try {
+          const raw = localStorage.getItem(SEEN_STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function markQuestionAsSeen(qId) {
+        try {
+          const seen = getSeenIds();
+          if (!seen.includes(qId)) {
+            seen.push(qId);
+            const trimmed = seen.slice(-150);
+            localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify(trimmed));
+          }
+        } catch {
+          // Ignora
+        }
+      }
+
+      async function fetchQuestionsPool() {
+        updateApiStatusBadge("connecting", 0);
+        hudSourceText.textContent = "Conectando à API...";
+
+        try {
+          const cachedRaw = localStorage.getItem(CACHE_STORAGE_KEY);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (
+              cached &&
+              Array.isArray(cached.items) &&
+              cached.items.length > 0 &&
+              Date.now() - cached.timestamp < CACHE_TTL_MS
+            ) {
+              updateApiStatusBadge("cache", cached.items.length);
+              return cached.items;
+            }
+          }
+        } catch {
+          // Segue para rede
+        }
+
+        try {
+          const randomPage = Math.floor(Math.random() * 8) + 1;
+          const url = `https://api.stackexchange.com/2.3/questions?page=${randomPage}&pagesize=${STACK_API_PAGESIZE}&order=desc&sort=votes&tagged=java&site=stackoverflow&filter=withbody&key=${encodeURIComponent(STACK_API_KEY)}`;
+
+          const response = await fetch(url);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+
+          if (data && Array.isArray(data.items) && data.items.length > 0) {
+            const validItems = data.items.filter((item) => item && item.body && item.title);
+            if (validItems.length > 0) {
+              try {
+                localStorage.setItem(
+                  CACHE_STORAGE_KEY,
+                  JSON.stringify({ timestamp: Date.now(), items: validItems })
+                );
+              } catch {
+                // Ignora cota
+              }
+              updateApiStatusBadge("live", validItems.length);
+              return validItems;
+            }
+          }
+        } catch (err) {
+          console.warn("Usando banco offline de perguntas Java:", err);
+        }
+
+        updateApiStatusBadge("offline", FALLBACK_QUESTIONS.length);
+        return [...FALLBACK_QUESTIONS];
+      }
+
+      /* -------------------------------------------------------------------
+       * 7. ANALISADORES ESPECÍFICOS PARA AS 5 ESTRUTURAS GRAMATICAIS
+       * ------------------------------------------------------------------- */
+      const IRREGULAR_PAST_VERBS = new Set([
+        "was", "were", "had", "did", "went", "came", "got", "made", "took", "saw",
+        "knew", "thought", "found", "gave", "told", "became", "left", "felt", "put",
+        "brought", "began", "kept", "held", "wrote", "stood", "heard", "let", "meant",
+        "set", "met", "ran", "paid", "sat", "spoke", "led", "read", "grew", "lost",
+        "fell", "sent", "built", "understood", "drew", "broke", "spent", "cut", "rose",
+        "drove", "bought", "wore", "chose", "threw", "caught", "taught", "forgot",
+        "swapped", "stopped", "dropped", "shipped", "triggered", "occurred", "spiked"
+      ]);
+
+      const PAST_PARTICIPLES = new Set([
+        "been", "had", "done", "gone", "come", "gotten", "got", "made", "taken", "seen",
+        "known", "thought", "found", "given", "told", "become", "left", "felt", "put",
+        "brought", "begun", "kept", "held", "written", "stood", "heard", "let", "meant",
+        "set", "met", "run", "paid", "sat", "spoken", "led", "read", "grown", "lost",
+        "fallen", "sent", "built", "understood", "drawn", "broken", "spent", "cut", "risen",
+        "driven", "bought", "worn", "chosen", "thrown", "caught", "taught", "forgotten",
+        "tried", "used", "updated", "upgraded", "added", "removed", "changed", "fixed",
+        "configured", "enabled", "disabled", "tested", "deployed", "created", "installed",
+        "checked", "verified", "noticed", "switched", "migrated", "imported", "worked",
+        "reverted", "registered"
+      ]);
+
+      const NON_PAST_ADJECTIVES = new Set([
+        "interested", "deprecated", "installed", "enabled", "disabled", "configured",
+        "connected", "required", "expected", "supposed", "allowed", "blocked", "needed",
+        "related", "based", "used", "called", "named", "stored", "located", "defined"
+      ]);
+
+      const NON_GERUND_ING_WORDS = new Set([
+        "thing", "things", "something", "anything", "everything", "nothing",
+        "string", "strings", "spring", "during", "morning", "evening",
+        "warning", "warnings", "setting", "settings", "meaning", "following"
+      ]);
+
+      function detectStructureInText(cleanText, targetKey) {
+        if (targetKey === "PAST_CONTINUOUS") {
+          const pastContRegex = /\b(was|were)\s+(?:not\s+|n't\s+)?(?:[a-z]+\s+)?([a-z]{3,}ing)\b/i;
+          const match = cleanText.match(pastContRegex);
+          if (match && !NON_GERUND_ING_WORDS.has(match[2].toLowerCase())) {
+            return { matched: true, snippet: match[0] };
+          }
+          return { matched: false };
+        }
+
+        if (targetKey === "PRESENT_CONTINUOUS") {
+          const presContRegex = /\b(?:am|is|are|I'm|he's|she's|it's|we're|they're|you're)\s+(?:not\s+|n't\s+)?(?:(?:currently|still|now|just|already|also)\s+)*([a-z]{3,}ing)\b/i;
+          const match = cleanText.match(presContRegex);
+          if (match && !NON_GERUND_ING_WORDS.has(match[1].toLowerCase())) {
+            return { matched: true, snippet: match[0] };
+          }
+          return { matched: false };
+        }
+
+        if (targetKey === "PRESENT_PERFECT") {
+          const presPerfRegex = /\b(?:have|has|I've|we've|they've|you've|it's|he's|she's)\s+(?:not\s+|n't\s+)?(?:(?:already|just|recently|never|ever|always|still|also|carefully)\s+)*([a-z]{3,})\b/i;
+          const match = cleanText.match(presPerfRegex);
+          if (match) {
+            const part = match[1].toLowerCase();
+            if (PAST_PARTICIPLES.has(part) || (part.endsWith("ed") && part.length > 4)) {
+              return { matched: true, snippet: match[0] };
+            }
+          }
+          return { matched: false };
+        }
+
+        if (targetKey === "NEGATION") {
+          // Contrações com n't (don't, doesn't, didn't, isn't, aren't, haven't, hasn't, can't, couldn't, won't, wouldn't...)
+          const contractionMatch = cleanText.match(/\b[a-z]+n't\b/i);
+          if (contractionMatch) {
+            return { matched: true, snippet: contractionMatch[0] };
+          }
+          // Auxiliares + not, cannot, never, no longer
+          const explicitNegMatch = cleanText.match(/\b(?:cannot|can\s+not|do\s+not|does\s+not|did\s+not|is\s+not|are\s+not|am\s+not|was\s+not|were\s+not|have\s+not|has\s+not|had\s+not|will\s+not|would\s+not|could\s+not|should\s+not|never|no\s+longer)\b/i);
+          if (explicitNegMatch) {
+            return { matched: true, snippet: explicitNegMatch[0] };
+          }
+          return { matched: false };
+        }
+
+        if (targetKey === "SIMPLE_PAST") {
+          // did / didn't + verbo
+          const didMatch = cleanText.match(/\b(did\s+not|didn't|did)\s+([a-z]{2,})\b/i);
+          if (didMatch) {
+            return { matched: true, snippet: didMatch[0] };
+          }
+
+          const tokens = cleanText.match(/\b[a-zA-Z']+\b/g) || [];
+          for (let i = 0; i < tokens.length; i++) {
+            const word = tokens[i].toLowerCase();
+            const prevWord = i > 0 ? tokens[i - 1].toLowerCase() : "";
+            const nextWord = i + 1 < tokens.length ? tokens[i + 1].toLowerCase() : "";
+
+            // Evita confundir Present Perfect (have/has + particípio) com Simple Past
+            if (["have", "has", "had", "i've", "we've", "they've", "you've", "it's", "he's", "she's"].includes(prevWord)) {
+              continue;
+            }
+            // Evita voz passiva no presente ou infinitivo
+            if (["is", "are", "am", "be", "being", "to", "get", "gets"].includes(prevWord)) {
+              continue;
+            }
+            // Evita confundir was/were + -ing (Past Continuous) com Simple Past simples
+            if ((word === "was" || word === "were") && nextWord.endsWith("ing") && nextWord.length > 4) {
+              continue;
+            }
+
+            if (IRREGULAR_PAST_VERBS.has(word)) {
+              return { matched: true, snippet: tokens[i] };
+            }
+
+            if (
+              word.endsWith("ed") &&
+              word.length > 4 &&
+              !NON_PAST_ADJECTIVES.has(word) &&
+              !["need", "speed", "feed", "seed", "bleed", "proceed", "succeed", "exceed"].includes(word)
+            ) {
+              return { matched: true, snippet: tokens[i] };
+            }
+          }
+          return { matched: false };
+        }
+
+        return { matched: false };
+      }
+
+      function validateUserSubmission(rawSentence, expectedTargetKey) {
+        const clean = normalizeText(rawSentence);
+        const expectedStruct = TARGET_STRUCTURES[expectedTargetKey];
+
+        if (clean.length < 4) {
+          return {
+            valid: false,
+            reason: "O trecho enviado é curto demais para formar uma frase ou estrutura válida."
+          };
+        }
+
+        // Verifica se o trecho pertence ao post exibido
+        const postNormalized = normalizeText(gameState.currentPlainText).toLowerCase();
+        if (!postNormalized.includes(clean.toLowerCase())) {
+          return {
+            valid: false,
+            reason: "O trecho submetido não foi encontrado no texto desta pergunta. Selecione e copie uma frase diretamente do post."
+          };
+        }
+
+        // 1. Verifica se corresponde ao alvo exigido nesta rodada
+        const targetCheck = detectStructureInText(clean, expectedTargetKey);
+        if (targetCheck.matched) {
+          return {
+            valid: true,
+            tense: expectedStruct.label,
+            match: targetCheck.snippet
+          };
+        }
+
+        // 2. Se falhou, verifica se o aluno acertou OUTRA estrutura para dar feedback pedagógico preciso
+        const otherKeys = TARGET_KEYS.filter((k) => k !== expectedTargetKey);
+        for (const otherKey of otherKeys) {
+          const otherCheck = detectStructureInText(clean, otherKey);
+          if (otherCheck.matched) {
+            return {
+              valid: false,
+              reason: `Nesta rodada o alvo pedido no cabeçalho era "${expectedStruct.label}", mas o trecho enviado contém "${TARGET_STRUCTURES[otherKey].label}" ("${otherCheck.snippet}").`
+            };
+          }
+        }
+
+        return {
+          valid: false,
+          reason: `Nenhuma estrutura válida de "${expectedStruct.label}" foi identificada no trecho enviado.`
+        };
+      }
+
+      /* -------------------------------------------------------------------
+       * 8. ATUALIZAÇÃO DO ALVO NO CABEÇALHO E CARREGAMENTO DE PERGUNTA
+       * ------------------------------------------------------------------- */
+      function setRoundTargetUI(targetKey) {
+        gameState.currentTargetKey = targetKey;
+        gameState.lastTargetKey = targetKey;
+        const struct = TARGET_STRUCTURES[targetKey];
+
+        hudTargetBanner.className = `rounded-xl px-4 py-2.5 border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 transition-colors ${struct.bannerClasses}`;
+        hudTargetName.className = `text-sm sm:text-base font-extrabold tracking-tight ${struct.titleClass}`;
+        hudTargetName.textContent = struct.label;
+        hudTargetHint.textContent = struct.hint;
+
+        hudTargetBanner.classList.remove("animate-target-change");
+        void hudTargetBanner.offsetWidth;
+        hudTargetBanner.classList.add("animate-target-change");
+      }
+
+      function extractPlainTextFromHtml(htmlString, titleText) {
+        const temp = document.createElement("div");
+        temp.innerHTML = htmlString || "";
+        temp.querySelectorAll("script, iframe, style, form, input").forEach((el) => el.remove());
+        return `${titleText || ""} ${temp.textContent || ""}`;
+      }
+
+      function sanitizeAndRenderQuestionBody(htmlString) {
+        const temp = document.createElement("div");
+        temp.innerHTML = htmlString;
+        temp.querySelectorAll("script, iframe, style, form, input").forEach((el) => el.remove());
+
+        qBody.innerHTML = temp.innerHTML;
+        gameState.currentPlainText = `${qTitle.textContent} ${temp.textContent || ""}`;
+      }
+
+      function loadNextRound() {
+        if (!gameState.questionPool || gameState.questionPool.length === 0) {
+          gameState.questionPool = [...FALLBACK_QUESTIONS];
+        }
+
+        // Sorteia uma ordem de tentativa das 5 estruturas (evitando repetir a mesma imediatamente)
+        const shuffledTargets = [...TARGET_KEYS].sort(() => Math.random() - 0.5);
+        if (shuffledTargets[0] === gameState.lastTargetKey && shuffledTargets.length > 1) {
+          const first = shuffledTargets.shift();
+          shuffledTargets.push(first);
+        }
+
+        const seenIds = getSeenIds();
+        let unseenPool = gameState.questionPool.filter((q) => !seenIds.includes(q.question_id));
+        if (unseenPool.length === 0) {
+          unseenPool = [...gameState.questionPool];
+        }
+
+        // Embaralha pool candidato
+        const shuffledPool = [...unseenPool].sort(() => Math.random() - 0.5);
+
+        let chosenQuestion = null;
+        let chosenTargetKey = shuffledTargets[0];
+
+        // Procura um par (pergunta + estrutura-alvo) onde a estrutura realmente exista no texto
+        for (const tKey of shuffledTargets) {
+          const matchingQ = shuffledPool.find((q) => {
+            const plain = normalizeText(extractPlainTextFromHtml(q.body, q.title));
+            return detectStructureInText(plain, tKey).matched;
+          });
+          if (matchingQ) {
+            chosenQuestion = matchingQ;
+            chosenTargetKey = tKey;
+            break;
+          }
+        }
+
+        // Fallback caso o lote atual da API não contenha nenhuma ocorrência
+        if (!chosenQuestion) {
+          chosenQuestion = shuffledPool[0];
+          chosenTargetKey = shuffledTargets[0];
+        }
+
+        gameState.currentQuestion = chosenQuestion;
+        markQuestionAsSeen(chosenQuestion.question_id);
+        setRoundTargetUI(chosenTargetKey);
+
+        // Preenche metadados da pergunta
+        qTitle.textContent = chosenQuestion.title || "Java Question";
+        qScore.textContent = String(chosenQuestion.score ?? 0);
+        qViews.textContent = `${Number(chosenQuestion.view_count || 1200).toLocaleString("en-US")} times`;
+
+        if (chosenQuestion.creation_date) {
+          const d = new Date(chosenQuestion.creation_date * 1000);
+          qAsked.textContent = d.toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+          });
+        } else {
+          qAsked.textContent = "recently";
+        }
+
+        qAuthor.textContent = (chosenQuestion.owner && chosenQuestion.owner.display_name) || "java_developer";
+
+        qTags.innerHTML = "";
+        (chosenQuestion.tags || ["java"]).forEach((tag) => {
+          const span = document.createElement("span");
+          span.className = "px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#2e3b47] text-[#8cc4f3]";
+          span.textContent = tag;
+          qTags.appendChild(span);
+        });
+
+        sanitizeAndRenderQuestionBody(chosenQuestion.body || "");
+
+        questionLoading.classList.add("hidden");
+        questionContent.classList.remove("hidden");
+      }
+
+      function showSuccessFeedback(targetLabel, matchedStructure) {
+        toastMatch.textContent = `"${matchedStructure}"`;
+        toastTense.textContent = targetLabel;
+        successToast.classList.remove("hidden");
+      }
+
+      async function startGame() {
+        gameState.isPlaying = true;
+        gameState.score = 0;
+        gameState.secondsElapsed = 0;
+        gameState.foundHistory = [];
+        gameState.lastTargetKey = null;
+
+        hudScore.textContent = "0";
+        hudTimer.textContent = "00:00";
+        phraseInput.value = "";
+        successToast.classList.add("hidden");
+
+        startScreen.classList.add("hidden");
+        gameoverScreen.classList.add("hidden");
+        gameScreen.classList.remove("hidden");
+
+        questionContent.classList.add("hidden");
+        questionLoading.classList.remove("hidden");
+
+        if (gameState.timerInterval) {
+          clearInterval(gameState.timerInterval);
+        }
+        gameState.timerInterval = setInterval(() => {
+          if (!gameState.isPlaying) return;
+          gameState.secondsElapsed++;
+          hudTimer.textContent = formatTime(gameState.secondsElapsed);
+        }, 1000);
+
+        gameState.questionPool = await fetchQuestionsPool();
+        loadNextRound();
+        phraseInput.focus();
+      }
+
+      function triggerGameOver(submittedText, reasonText) {
+        gameState.isPlaying = false;
+        if (gameState.timerInterval) {
+          clearInterval(gameState.timerInterval);
+          gameState.timerInterval = null;
+        }
+        successToast.classList.add("hidden");
+
+        maybeUpdateHighScore(true);
+
+        const expectedStruct = TARGET_STRUCTURES[gameState.currentTargetKey];
+        gameoverExpectedTarget.textContent = `Alvo pedido: ${expectedStruct.label}`;
+        finalTime.textContent = formatTime(gameState.secondsElapsed);
+        finalScore.textContent = String(gameState.score);
+        gameoverReason.textContent = reasonText;
+        gameoverSubmitted.textContent = submittedText || "(campo vazio)";
+
+        historyCountBadge.textContent = `${gameState.foundHistory.length} ${
+          gameState.foundHistory.length === 1 ? "frase" : "frases"
+        }`;
+        renderPhrasesHistoryIntoContainer(
+          foundHistoryList,
+          gameState.foundHistory,
+          "Nenhuma frase foi validada antes do Game Over. Tente novamente!"
+        );
+
+        gameScreen.classList.add("hidden");
+        gameoverScreen.classList.remove("hidden");
+      }
+
+      function handleVerifySubmit(e) {
+        e.preventDefault();
+        if (!gameState.isPlaying) return;
+
+        const rawInput = phraseInput.value.trim();
+        if (!rawInput) {
+          triggerGameOver("", "Você enviou o campo vazio sem selecionar nenhuma frase do texto.");
+          return;
+        }
+
+        const analysis = validateUserSubmission(rawInput, gameState.currentTargetKey);
+        if (!analysis.valid) {
+          triggerGameOver(rawInput, analysis.reason);
+          return;
+        }
+
+        // Sucesso!
+        gameState.score++;
+        hudScore.textContent = String(gameState.score);
+        gameState.foundHistory.push({
+          text: rawInput,
+          tense: analysis.tense,
+          match: analysis.match
+        });
+        maybeUpdateHighScore(false);
+
+        phraseInput.value = "";
+        showSuccessFeedback(analysis.tense, analysis.match);
+        loadNextRound();
+        phraseInput.focus();
+      }
+
+      /* -------------------------------------------------------------------
+       * 9. EVENT LISTENERS E INICIALIZAÇÃO
+       * ------------------------------------------------------------------- */
+      btnStartGame.addEventListener("click", startGame);
+      btnPlayAgain.addEventListener("click", startGame);
+      btnBackHome.addEventListener("click", goBackToHome);
+
+      btnSkipPage.addEventListener("click", () => {
+        if (gameState.isPlaying) {
+          phraseInput.value = "";
+          loadNextRound();
+        }
+      });
+
+      btnGrabSelection.addEventListener("click", () => {
+        const selection = window.getSelection ? window.getSelection().toString().trim() : "";
+        if (selection) {
+          phraseInput.value = selection;
+          phraseInput.focus();
+        }
+      });
+
+      verifyForm.addEventListener("submit", handleVerifySubmit);
+
+      // Listeners do Modal de Recorde
+      btnOpenRecord.addEventListener("click", openRecordModal);
+      btnCloseRecord.addEventListener("click", closeRecordModal);
+      btnCloseRecordFooter.addEventListener("click", closeRecordModal);
+      recordModal.addEventListener("click", (e) => {
+        if (e.target === recordModal) closeRecordModal();
+      });
+
+      btnResetRecord.addEventListener("click", () => {
+        const rec = loadRecordFromStorage();
+        if (rec.score === 0 && rec.phrases.length === 0) return;
+        resetConfirmBox.classList.remove("hidden");
+      });
+
+      btnCancelReset.addEventListener("click", () => {
+        resetConfirmBox.classList.add("hidden");
+      });
+
+      btnConfirmReset.addEventListener("click", resetRecordData);
+
+      // Atualiza badge de recorde ao iniciar
+      updateStartRecordBadge();
+    })();
+  </script>
+</body>
+</html>
