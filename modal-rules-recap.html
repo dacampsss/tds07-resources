@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modal Rules — UC7 Aula 5</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #1a1d23;
+    color: #e8eaed;
+    overflow: hidden;
+  }
+
+  .screen {
+    height: 100vh;
+    display: none;
+    flex-direction: column;
+    padding: 2.5vmin;
+  }
+  .screen.active { display: flex; }
+
+  /* ---------- Grid view ---------- */
+  .grid-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1em;
+    margin-bottom: 2vmin;
+  }
+  .grid-header h1 { font-size: 4.5vmin; font-weight: 600; letter-spacing: 0.05em; }
+  .grid-header .sub { font-size: 2.2vmin; color: #9aa0a6; }
+
+  .grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 1.5vmin;
+  }
+
+  .cell {
+    border: 1px solid #3a3f47;
+    border-radius: 12px;
+    background: #242830;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6vmin;
+    font-weight: 700;
+    color: #e8eaed;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .cell:hover { background: #31363f; transform: scale(1.02); }
+  .cell.used {
+    background: #1e2128;
+    border-color: #2a2e35;
+    color: #4d5259;
+    cursor: default;
+  }
+  .cell.used:hover { transform: none; background: #1e2128; }
+
+  /* ---------- Board view ---------- */
+  .board-header {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 2vmin;
+  }
+
+  .btn-back {
+    font-size: 2.8vmin;
+    padding: 1vmin 3vmin;
+    border: 1px solid #3a3f47;
+    border-radius: 10px;
+    background: #242830;
+    color: #e8eaed;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-back:hover { background: #31363f; }
+
+  .board {
+    flex: 1;
+    background: #1f2b23;
+    border: 2px solid #2f4436;
+    border-radius: 16px;
+    padding: 5vmin 7vmin;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4vmin;
+  }
+
+  .en-text {
+    font-size: 5.2vmin;
+    line-height: 1.4;
+    font-weight: 600;
+    color: #f5f6f7;
+  }
+  .en-text .modal { color: #6fcf97; }
+
+  .pt-text {
+    font-size: 3.8vmin;
+    line-height: 1.45;
+    color: #b8c4bb;
+    font-style: italic;
+    border-top: 1px dashed #3a5a44;
+    padding-top: 3vmin;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ GRID ============ -->
+<div id="grid-screen" class="screen active">
+  <div class="grid-header">
+    <h1>MODAL RULES</h1>
+    <span class="sub">Aula 5 — Modais em orientações técnicas</span>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- ============ BOARD ============ -->
+<div id="board-screen" class="screen">
+  <div class="board-header">
+    <button class="btn-back" id="btn-back">&larr; Voltar</button>
+  </div>
+  <div class="board">
+    <div class="en-text" id="en-text"></div>
+    <div class="pt-text" id="pt-text" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+const SENTENCES = [
+  { en: ["You", "must", "restart the server after deploying the update."],
+    pt: "Você deve reiniciar o servidor após fazer o deploy da atualização." },
+  { en: ["Could", "you check the logs and send me an e-mail about the error?"],
+    pt: "Você poderia verificar os logs e me enviar um e-mail sobre o erro?" },
+  { en: ["You", "should", "write tests before deploying to production."],
+    pt: "Você deveria escrever testes antes de fazer deploy em produção." },
+  { en: ["The tool", "can", "generate reports automatically."],
+    pt: "A ferramenta pode gerar relatórios automaticamente." },
+  { en: ["You", "must not", "commit tokens to the repository."],
+    pt: "Você não deve commitar tokens no repositório." },
+  { en: ["Every developer", "must", "create a branch before committing to the project."],
+    pt: "Todo desenvolvedor deve criar um branch antes de commitar no projeto." },
+  { en: ["Users", "may", "change the default settings after the installation."],
+    pt: "Os usuários podem mudar as configurações padrão após a instalação." },
+  { en: ["You", "should", "save your work every ten minutes."],
+    pt: "Você deveria salvar seu trabalho a cada dez minutos." },
+  { en: ["You", "have to", "back up the database before running the SQL script."],
+    pt: "Você tem que fazer backup do banco antes de rodar o script SQL." },
+  { en: ["Would", "you restart your computer before opening a support ticket?"],
+    pt: "Você poderia reiniciar seu computador antes de abrir um chamado de suporte?" },
+  { en: ["You", "must not", "share your password with your coworkers."],
+    pt: "Você não deve compartilhar sua senha com colegas de trabalho." },
+  { en: ["A QA Engineer", "should", "test the software on different operating systems."],
+    pt: "Um QA Engineer deveria testar o software em diferentes sistemas operacionais." },
+  { en: ["New developers", "can", "access the documentation on the company wiki."],
+    pt: "Novos desenvolvedores podem acessar a documentação no wiki da empresa." },
+  { en: ["The Help Desk Technician", "has to", "register every ticket in the system."],
+    pt: "O técnico de help desk tem que registrar todo chamado no sistema." },
+  { en: ["Interns", "may", "use the test server, but not the production server."],
+    pt: "Estagiários podem usar o servidor de teste, mas não o de produção." },
+  { en: ["You", "should", "keep the README updated with new instructions."],
+    pt: "Você deveria manter o README atualizado com novas instruções." },
+  { en: ["The barcode scanner", "can", "read damaged labels."],
+    pt: "O leitor de código de barras consegue ler etiquetas danificadas." },
+  { en: ["You", "must", "use a strong password for the admin account."],
+    pt: "Você deve usar uma senha forte para a conta de administrador." },
+  { en: ["Users", "must not", "turn off the firewall during the update."],
+    pt: "Os usuários não devem desligar o firewall durante a atualização." },
+  { en: ["Before the meeting, you", "should", "check your e-mail attachments."],
+    pt: "Antes da reunião, você deveria verificar os anexos do seu e-mail." },
+];
+
+const grid = document.getElementById('grid');
+const gridScreen = document.getElementById('grid-screen');
+const boardScreen = document.getElementById('board-screen');
+const enText = document.getElementById('en-text');
+const ptText = document.getElementById('pt-text');
+const btnBack = document.getElementById('btn-back');
+
+let currentCell = null;
+
+// Build grid
+const cells = [];
+SENTENCES.forEach((s, i) => {
+  const cell = document.createElement('div');
+  cell.className = 'cell';
+  cell.textContent = i + 1;
+  cell.addEventListener('click', () => {
+    if (cell.classList.contains('used')) return;
+    currentCell = cell;
+    showEn(i);
+  });
+  grid.appendChild(cell);
+  cells.push(cell);
+});
+
+function showEn(i) {
+  const s = SENTENCES[i];
+  enText.innerHTML =
+    s.en[0] +
+    '<span class="modal"> ' + s.en[1] + ' </span>' +
+    s.en[2];
+  ptText.dataset.pt = s.pt;
+  ptText.style.display = 'none';
+  gridScreen.classList.remove('active');
+  boardScreen.classList.add('active');
+  // next click on the sentence reveals translation
+  enText.onclick = showPt;
+}
+
+function showPt() {
+  ptText.textContent = ptText.dataset.pt;
+  ptText.style.display = 'block';
+  enText.onclick = null;
+}
+
+btnBack.addEventListener('click', () => {
+  if (currentCell) {
+    currentCell.classList.add('used');
+    currentCell = null;
+  }
+  boardScreen.classList.remove('active');
+  gridScreen.classList.add('active');
+});
+</script>
+</body>
+</html>
