@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Time — Shrink the text (Modais) — UC7 Aula 5</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #f5f5f2;
+    --card: #ffffff;
+    --ink: #24292e;
+    --muted: #6a737d;
+    --border: #d8dbdf;
+    --accent: #0b6e4f;
+    --accent-soft: #e6f2ee;
+  }
+
+  html, body {
+    font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  header {
+    background: #1a1d23;
+    color: #fff;
+    padding: 14px 20px;
+  }
+  header h1 { font-size: 1.15rem; font-weight: 600; }
+  header p { font-size: 0.85rem; color: #9aa0a6; margin-top: 2px; }
+
+  .layout {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: flex-start;
+  }
+
+  .text-col { flex: 1 1 55%; min-width: 0; }
+  .table-col { flex: 1 1 45%; min-width: 0; position: sticky; top: 20px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .card h2 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  /* ---------- README text ---------- */
+  .readme {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    background: #fbfbf9;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .readme h3 { font-size: 1rem; margin: 14px 0 6px; }
+  .readme h3:first-child { margin-top: 0; }
+  .readme code { background: #eff1f3; padding: 1px 5px; border-radius: 4px; }
+
+  /* ---------- Table ---------- */
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th {
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 2px solid var(--accent);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+  }
+  td { padding: 6px 4px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+
+  input[type="text"], select {
+    width: 100%;
+    padding: 7px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background: #fff;
+    color: var(--ink);
+  }
+  input[type="text"]:focus, select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .quote-input { min-width: 160px; }
+
+  .row-del {
+    width: 28px; height: 28px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0;
+  }
+  .row-del:hover { background: #fde8e8; color: #b03030; }
+
+  #name-input { max-width: 260px; margin-bottom: 12px; }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #095c42; }
+  .btn-secondary { background: #e8eaed; color: var(--ink); }
+  .btn-secondary:hover { background: #dcdfe3; }
+  .btn-add {
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-top: 10px;
+    padding: 8px 14px;
+  }
+
+  .copied-note {
+    display: none;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  /* ---------- FAB + modal (mobile) ---------- */
+  .fab {
+    display: none;
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 26px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    z-index: 60;
+    border: none;
+    cursor: pointer;
+  }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 70;
+  }
+  .overlay.open { display: block; }
+  .sheet {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--card);
+    border-radius: 18px 18px 0 0;
+    padding: 20px 16px 30px;
+  }
+  .sheet-handle {
+    width: 44px; height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0 auto 14px;
+  }
+  .sheet-close {
+    position: absolute;
+    top: 14px; right: 16px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .layout { flex-direction: column; padding: 14px; }
+    .table-col { display: none; }
+    .fab { display: block; }
+  }
+
+  @media (min-width: 901px) {
+    .overlay { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Reading Time — Shrink the Text</h1>
+  <p>Aula 5 · Modais em orientações técnicas · Copie as frases do README, cole na tabela e aponte modal + tipo</p>
+</header>
+
+<div class="layout">
+
+  <!-- ===== TEXTO ===== -->
+  <div class="text-col">
+    <div class="card">
+      <h2>📄 O texto (README)</h2>
+      <div class="readme">
+        <h3>SERVE — README</h3>
+        <p><code>serve</code> helps you serve a static site or a static file on your local network. It also provides a neat interface for listing the directory's contents. Once it's time to push your site to production, we recommend using Vercel.</p>
+
+        <h3>Usage</h3>
+        <p><code>serve</code> requires Node v14 to run. Please use <code>serve</code> v13 if you cannot upgrade to Node v14. The quickest way to get started is to run <code>npx serve</code> in your project's directory. If you prefer, you can also install the package globally — you must have at least Node LTS installed. After that, you should run <code>serve --help</code> to see a list of all available options.</p>
+
+        <h3>Configuration</h3>
+        <p>To customize <code>serve</code>'s behavior, you must create a <code>serve.json</code> file in the public folder. You must not delete this file while the server is running, or the server cannot read the settings. Before every deploy, you should check your configuration. Users may change the default port, but you must document the change for your team.</p>
+      </div>
+      <p style="margin-top:12px; font-size:0.85rem; color:var(--muted);">
+        💡 <em>Selecione a frase no texto, copie (Ctrl+C) e cole na tabela. Atenção: nem toda frase do texto tem um modal — leia com cuidado!</em>
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== TABELA (desktop) ===== -->
+  <div class="table-col">
+    <div class="card">
+      <h2>✏️ Sua tabela</h2>
+      <div id="desk-activity"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FAB + SHEET (mobile) ===== -->
+<button class="fab" id="fab" title="Abrir tabela">✏️</button>
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <button class="sheet-close" id="sheet-close">✕</button>
+    <div id="mobile-activity"></div>
+  </div>
+</div>
+
+<template id="activity-template">
+  <input type="text" id="name-input" placeholder="Seu nome (para a resolução)">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:52%">Frase (cole aqui)</th>
+        <th style="width:20%">Modal</th>
+        <th style="width:22%">Tipo / sentido</th>
+        <th style="width:6%"></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <button class="btn-add" id="btn-add">＋ Adicionar linha</button>
+  <div class="actions">
+    <button class="btn-secondary" id="btn-copy">📋 Copiar resolução</button>
+  </div>
+  <div class="copied-note" id="copied-note" style="display:block; margin-top:10px;">✔ Resolução copiada! Cole no campo de resposta da plataforma.</div>
+</template>
+
+<script>
+const MODALS = ["—", "must", "must not", "should", "can", "cannot", "may", "have to"];
+const TYPES  = ["—", "obrigação", "recomendação", "proibição", "capacidade", "capacidade (negativa)", "permissão"];
+
+const modalOptions = MODALS.map(m => '<option value="' + m + '">' + m + '</option>').join('');
+const typeOptions  = TYPES.map(t => '<option value="' + t + '">' + t + '</option>').join('');
+
+// ---------- atividade única, movida entre desktop e mobile ----------
+// wrapper <div> real: diferente de um fragmento, preserva os filhos após appendChild
+const root = document.createElement('div');
+root.appendChild(document.getElementById('activity-template').content.cloneNode(true));
+
+const deskWrap   = document.getElementById('desk-activity');
+const mobileWrap = document.getElementById('mobile-activity');
+const mq = window.matchMedia('(max-width: 900px)');
+function place() {
+  (mq.matches ? mobileWrap : deskWrap).appendChild(root);
+}
+mq.addEventListener('change', place);
+place();
+
+const rowsEl = root.querySelector('#rows');
+
+function addRow() {
+  const tr = document.createElement('tr');
+  tr.innerHTML =
+    '<td><input type="text" class="quote-input" placeholder="Cole a frase aqui…"></td>' +
+    '<td><select class="sel-modal">' + modalOptions + '</select></td>' +
+    '<td><select class="sel-type">' + typeOptions + '</select></td>' +
+    '<td><button class="row-del" title="Remover linha">×</button></td>';
+  tr.querySelector('.row-del').addEventListener('click', () => {
+    if (rowsEl.children.length > 1) tr.remove();
+  });
+  rowsEl.appendChild(tr);
+}
+root.querySelector('#btn-add').addEventListener('click', addRow);
+addRow(); addRow(); addRow(); // começa com 3 linhas
+
+// ---------- copiar resolução ----------
+function buildResolution() {
+  const name = root.querySelector('#name-input').value.trim() || '—';
+  let txt = 'READING TIME — Shrink the Text (Modais)\n';
+  txt += 'Nome: ' + name + '\n\n';
+  let n = 0;
+  [...rowsEl.children].forEach(tr => {
+    const text  = tr.querySelector('.quote-input').value.trim();
+    const modal = tr.querySelector('.sel-modal').value;
+    const type  = tr.querySelector('.sel-type').value;
+    if (!text) return;
+    n++;
+    txt += n + '. "' + text + '"\n   Modal: ' + modal + ' | Tipo: ' + type + '\n';
+  });
+  return txt;
+}
+
+function copyResolution() {
+  const txt = buildResolution();
+  const note = root.querySelector('#copied-note');
+  const done = () => {
+    note.style.display = 'block';
+    setTimeout(() => { note.style.display = 'none'; }, 4000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+  } else {
+    fallbackCopy(txt, done);
+  }
+}
+function fallbackCopy(txt, done) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); }
+  catch (e) { alert('Não foi possível copiar automaticamente. Selecione e copie manualmente.'); }
+  document.body.removeChild(ta);
+}
+root.querySelector('#btn-copy').addEventListener('click', copyResolution);
+
+// ---------- mobile sheet ----------
+const overlay = document.getElementById('overlay');
+document.getElementById('fab').addEventListener('click', () => overlay.classList.add('open'));
+document.getElementById('sheet-close').addEventListener('click', () => overlay.classList.remove('open'));
+overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+</script>
+</body>
+</html>
